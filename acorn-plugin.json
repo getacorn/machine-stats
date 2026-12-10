@@ -1,0 +1,72 @@
+{
+  "$schema": "https://acorn.sh/schemas/acorn-plugin.schema.json",
+  "id": "machine-stats",
+  "name": "Machine stats",
+  "version": "0.5.0",
+  "baseline": "acorn-1",
+  "apiVersion": "5",
+  "node": "./dist/node.js",
+  "client": "./dist/client.js",
+  "emits": [
+    {
+      "verb": "sample",
+      "description": "One machine sample a second: CPU, memory, disk, network, GPU, battery, the top processes, and the load of each task."
+    }
+  ],
+  "permissions": {
+    "api": [
+      "core.tasks:read"
+    ],
+    "events": [
+      "plugin:machine-stats:sample"
+    ],
+    "node": {
+      "core": [
+        "tasks",
+        "projects:read"
+      ],
+      "capabilities": [],
+      "secrets": false,
+      "exec": true,
+      "net": []
+    }
+  },
+  "contributions": {
+    "sources": [
+      {
+        "id": "machine",
+        "label": "Machine",
+        "glyph": "activity",
+        "order": 90,
+        "items": "/v1/p/machine-stats/rail",
+        "onSelect": {
+          "verb": "navigate",
+          "surface": "stats"
+        },
+        "refresh": 30
+      }
+    ],
+    "routes": [
+      {
+        "id": "stats-route",
+        "path": "/p/:projectId/x/machine-stats/:metric",
+        "surface": "stats",
+        "item": "metric"
+      }
+    ],
+    "frames": [
+      {
+        "target": "pane",
+        "scope": "project",
+        "id": "stats",
+        "label": "Machine",
+        "glyph": "activity",
+        "order": 400,
+        "layout": "single",
+        "regions": {
+          "body": "frame"
+        }
+      }
+    ]
+  }
+}

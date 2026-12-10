@@ -1,0 +1,99 @@
+/* This plugin's own layout. Every colour and measurement is a host token, so a theme or style change
+   repaints the pane without a line of CSS here changing. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+}
+
+.ms-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--pane-pad);
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.ms-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.ms-head h1 { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.ms-head .ms-sub { color: var(--text-muted); font-size: var(--fs-xs); }
+
+.ms-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-4); }
+.ms-card { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); scroll-margin-top: var(--space-4); }
+.ms-card[data-focused='true'] { box-shadow: 0 0 0 2px var(--focus); }
+.ms-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.ms-card-title {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ms-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: var(--tabular);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+.ms-value[data-tone='warn'] { color: var(--state-warn); }
+.ms-value[data-tone='bad'] { color: var(--state-bad); }
+.ms-detail { color: var(--text-muted); font-size: var(--fs-xs); font-variant-numeric: var(--tabular); }
+
+.ms-chart { width: 100%; }
+
+.ms-legend { display: flex; gap: var(--space-4); flex-wrap: wrap; font-size: var(--fs-xs); }
+.ms-legend-item { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-muted); }
+.ms-swatch { width: 8px; height: 2px; flex: none; }
+.ms-mono { font-family: var(--font-mono); font-variant-numeric: var(--tabular); }
+
+/* One bar per logical core. Twelve of these are more informative than a single average and cost twelve
+   divs, which is why the per-core reading was worth changing readers for. */
+.ms-cores { display: flex; gap: 2px; align-items: flex-end; height: 24px; }
+.ms-core {
+  flex: 1;
+  min-width: 2px;
+  background: var(--bg-hover);
+  border-radius: var(--radius-sm);
+  position: relative;
+  height: 100%;
+}
+.ms-core::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--core-load, 0) * 100%);
+  background: var(--viz-series-1);
+  border-radius: var(--radius-sm);
+}
+
+.ms-processes { display: flex; flex-direction: column; gap: var(--space-3); }
+.ms-process-head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.ms-sort { display: inline-flex; gap: var(--space-2); }
+.ms-count { flex: 1; text-align: right; color: var(--text-muted); font-size: var(--fs-xs); }
+.ms-right { text-align: right; }
+.ms-instances { color: var(--text-faint); font-size: var(--fs-2xs); margin-left: var(--space-2); }
+.ms-note { margin: 0; font-size: var(--fs-xs); color: var(--text-muted); }
+
+.ms-volumes { display: flex; flex-direction: column; gap: var(--space-2); }
+.ms-volume { display: grid; grid-template-columns: minmax(4rem, auto) 1fr auto; align-items: center; gap: var(--space-3); }
+.ms-volume-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--fs-xs); }
+.ms-volume-free { font-size: var(--fs-xs); color: var(--text-muted); }
+
+.ms-tasks { display: flex; flex-direction: column; gap: var(--space-3); }
+.ms-disclosure { gap: var(--space-2); color: var(--text); }
+.ms-child td:first-child { padding-left: var(--space-6); color: var(--text-muted); }
+.ms-confirm { display: inline-flex; gap: var(--space-2); }
+
+/* Fixed columns, so expanding a task or swapping Kill for its confirmation doesn't resize every column.
+   The first column takes what's left and clips long worktree names; the full path is in its tooltip. */
+.ms-tasks .ui-table { table-layout: fixed; }
+.ms-tasks .ui-table td:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-col-num { width: 6rem; }
+.ms-col-process { width: 8rem; }
+.ms-col-action { width: 9rem; }
