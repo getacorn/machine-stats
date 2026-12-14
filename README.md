@@ -231,10 +231,6 @@ failed to import once installed: systeminformation is CommonJS, so the build rea
 
 ## Requirements
 
-An acorn node speaking plugin API version 2 on the `acorn-1` baseline. macOS, Linux, and Windows for everything except the GPU
+An acorn node speaking plugin API version 5 on the `acorn-1` baseline. macOS, Linux, and Windows for everything except the GPU
 card. Live updates need a host with the plugin channel; without one the pane falls back to polling every
 two seconds and carries on, since that is a version difference rather than anything a reader can act on.
-
-## Not published yet
-
-`private: true`, and `files` is already set for the day that changes.
